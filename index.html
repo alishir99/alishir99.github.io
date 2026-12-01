@@ -268,6 +268,7 @@ h1, h2, h3 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "
 
 /* 06 Quizmys: the window rises, then a player's phone slides in */
 [data-fx="rise"] .frame { transform: translateY(calc((1 - var(--p)) * 100px)); }
+[data-fx="drop"] .frame { transform: translateY(calc((1 - var(--p)) * -60px)) scale(calc(0.92 + var(--p) * 0.08)); filter: blur(calc((1 - var(--p)) * 10px)); }
 .phone {
   position: absolute; right: -4%; bottom: -14%; width: 28%; aspect-ratio: 1 / 2.05; padding: 5px;
   border-radius: 28px; background: #0b0b0c; box-shadow: 0 0 0 1px #8a8a8f, 0 30px 60px -20px rgba(0,0,0,0.5);
@@ -452,12 +453,25 @@ footer a:hover { color: var(--text); }
       <p class="lede">Built in my own time. The live ones open right in your browser.</p>
     </div>
     <div class="projects">
+      <article class="project" style="--c: #5e5ce6" data-fx="drop">
+        <button class="shot" type="button" data-src="video/localpilot.mp4" data-name="LocalPilot" aria-label="Play LocalPilot video">
+          <span class="frame win"><span class="bar"><i></i><i></i><i></i><span class="url">LocalPilot · on-device</span></span><span class="view"><video data-src="video/localpilot.mp4" poster="video/localpilot.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span></span>
+        </button>
+        <div class="copy">
+          <span class="big" aria-hidden="true">01</span>
+          <p class="num">Desktop AI · Runs on your PC</p>
+          <h3>LocalPilot</h3>
+          <p class="desc">A private AI assistant behind Alt+Space. It answers from your own files with sources, splits hard questions across parallel agents checked by an AI judge, and browses the web toward a goal, asking before any risky step. Every choice is measured, and the results are in the README.</p>
+          <ul class="tags"><li>Python</li><li>LangGraph</li><li>RAG</li><li>pgvector</li><li>MCP</li><li>Playwright</li><li>Ollama</li></ul>
+          <div class="links"><a href="https://github.com/alishir99/LocalPilot" target="_blank" rel="noopener">View code</a></div>
+        </div>
+      </article>
       <article class="project" style="--c: #ff6b35" data-fx="fan">
         <button class="shot" type="button" data-src="video/powerpoint-ai.mp4" data-name="PowerPoint AI Assistant" aria-label="Play PowerPoint AI Assistant video">
           <span class="frame deck"><span class="sheet"></span><span class="sheet"></span><span class="view"><video data-src="video/powerpoint-ai.mp4" poster="video/powerpoint-ai.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span></span>
         </button>
         <div class="copy">
-          <span class="big" aria-hidden="true">01</span>
+          <span class="big" aria-hidden="true">02</span>
           <p class="num">Office Add-in · AI</p>
           <h3>PowerPoint AI Assistant</h3>
           <p class="desc">A chat panel inside PowerPoint. One sentence becomes a consulting-style deck, and any slide can be edited in place. The AI key stays on a backend, and the model is not allowed to invent numbers.</p>
@@ -470,7 +484,7 @@ footer a:hover { color: var(--text); }
           <span class="frame win"><span class="bar"><i></i><i></i><i></i><span class="url">smartbi.azurecontainerapps.io</span></span><span class="view"><video data-src="video/smartbi.mp4" poster="video/smartbi.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span></span>
         </button>
         <div class="copy">
-          <span class="big" aria-hidden="true">02</span>
+          <span class="big" aria-hidden="true">03</span>
           <p class="num">Full stack · Live on Azure</p>
           <h3>SmartBI Insights</h3>
           <p class="desc">Sales dashboard for retail suppliers, with follow up questions in Swedish or English. Every figure comes straight from the database. Runs on Azure Container Apps and deploys itself from GitHub Actions once the tests pass.</p>
@@ -483,7 +497,7 @@ footer a:hover { color: var(--text); }
           <span class="frame win"><span class="callbar"><b><span class="rec"></span>On a call</b><span class="wave"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i></span><span>Debt negotiation</span></span><span class="view"><video data-src="video/voice-agent.mp4" poster="video/voice-agent.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span></span>
         <span class="mphone call" aria-hidden="true"><span class="scr" data-time="9:41"><span class="who"><span class="av">AI</span><b>Debt collector</b><small>AI agent · on a call</small></span><span class="wave"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i><i style="--k:8"></i><i style="--k:9"></i><i style="--k:10"></i><i style="--k:11"></i><i style="--k:12"></i><i style="--k:13"></i></span><span class="msg me">Can I pay less than $1,000?</span><span class="msg">I can settle at $850 in three payments.</span><span class="keys"><i></i><i></i><i class="end"></i></span></span></span></button>
         <div class="copy">
-          <span class="big" aria-hidden="true">03</span>
+          <span class="big" aria-hidden="true">04</span>
           <p class="num">Backend · Voice AI</p>
           <h3>AI Voice Agent</h3>
           <p class="desc">Negotiates a $1,000 debt out loud. A policy service, not the model, decides every offer it is allowed to make.</p>
@@ -496,7 +510,7 @@ footer a:hover { color: var(--text); }
           <span class="frame win"><span class="bar"><i></i><i></i><i></i><span class="url">hittajob.alishirzad.se</span></span><span class="view"><video data-src="video/hittajob.mp4" poster="video/hittajob.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span></span>
         <span class="mphone" aria-hidden="true" data-cycle><span class="scr" data-time="9:41"><img src="img/m-hittajob-1.webp" alt="" loading="lazy" decoding="async" class="on"><img src="img/m-hittajob-2.webp" alt="" loading="lazy" decoding="async"><img src="img/m-hittajob-3.webp" alt="" loading="lazy" decoding="async"><img src="img/m-hittajob-4.webp" alt="" loading="lazy" decoding="async"></span></span></button>
         <div class="copy">
-          <span class="big" aria-hidden="true">04</span>
+          <span class="big" aria-hidden="true">05</span>
           <p class="num">Web app · Live</p>
           <h3>HittaJob</h3>
           <p class="desc">Job search tracker that pulls in postings and follows each application from saved to offer.</p>
@@ -509,7 +523,7 @@ footer a:hover { color: var(--text); }
           <span class="frame laptop"><span class="lidpart"><span class="view"><video data-src="video/kontokoll.mp4" poster="video/kontokoll.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span></span><span class="base"></span></span>
         </button>
         <div class="copy">
-          <span class="big" aria-hidden="true">05</span>
+          <span class="big" aria-hidden="true">06</span>
           <p class="num">Web app · Live</p>
           <h3>Kontokoll</h3>
           <p class="desc">Personal finance dashboard built from your bank&#x27;s CSV export. Runs in the browser. Nothing is uploaded.</p>
@@ -522,7 +536,7 @@ footer a:hover { color: var(--text); }
           <span class="frame win"><span class="bar"><i></i><i></i><i></i><span class="url">quizmys.pages.dev</span></span><span class="view"><video data-src="video/friday-quiz.mp4" poster="video/friday-quiz.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></span></span><span class="phone" aria-hidden="true" data-cycle><span class="scr" data-time="9:41"><img src="img/m-quizmys-3.webp" alt="" loading="lazy" decoding="async" class="on"><img src="img/m-quizmys-2.webp" alt="" loading="lazy" decoding="async"><img src="img/m-quizmys-1.webp" alt="" loading="lazy" decoding="async"></span></span>
         <span class="mphone" aria-hidden="true" data-cycle><span class="scr" data-time="9:41"><img src="img/m-quizmys-1.webp" alt="" loading="lazy" decoding="async" class="on"><img src="img/m-quizmys-2.webp" alt="" loading="lazy" decoding="async"><img src="img/m-quizmys-3.webp" alt="" loading="lazy" decoding="async"></span></span></button>
         <div class="copy">
-          <span class="big" aria-hidden="true">06</span>
+          <span class="big" aria-hidden="true">07</span>
           <p class="num">Web app · Live</p>
           <h3>Quizmys</h3>
           <p class="desc">Team quiz that works on any computer or phone. Everyone answers on their own screen; it scores itself and picks next week&#x27;s host.</p>
